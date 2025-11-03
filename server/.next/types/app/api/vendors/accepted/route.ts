@@ -1,4 +1,4 @@
-// File: C:\Users\bhuva\OneDrive\Desktop\catalyst\my-react-app\server\src\app\api\vendors\accepted\route.js
+// File: C:\Users\bhuva\catalyst\vendor_module\server\src\app\api\vendors\accepted\route.js
 import * as entry from '../../../../../../src/app/api/vendors/accepted/route.js'
 import type { NextRequest } from 'next/server.js'
 

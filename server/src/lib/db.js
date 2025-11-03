@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/event-management';
+// Default to the `wedding` database so vendor documents are stored
+// in the `vendors` collection of that database unless overridden by env.
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/wedding';
 
 if (!MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');

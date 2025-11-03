@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MdStore } from 'react-icons/md';
 import { FiCheck, FiEye, FiX } from 'react-icons/fi';
 import Toast from '../../components/Toast/Toast';
@@ -7,10 +8,11 @@ import './VendorRequest.css';
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
 
+// For the Vendor Request page we show only Pending Requests as the main
+// workflow here is to review incoming vendor requests. Accepted/Rejected
+// vendors are accessible elsewhere — keep this page focused.
 const TABS = [
   { key: 'pending', label: 'Pending Requests' },
-  { key: 'accepted', label: 'Accepted Vendors' },
-  { key: 'rejected', label: 'Rejected Vendors' },
 ];
 
 const formatVendor = (vendor) => ({
@@ -35,6 +37,7 @@ const tabEndpoint = {
 };
 
 const VendorRequest = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('pending');
   const [vendors, setVendors] = useState({ pending: [], accepted: [], rejected: [] });
   const [loading, setLoading] = useState({ pending: false, accepted: false, rejected: false });
@@ -52,8 +55,9 @@ const VendorRequest = () => {
   }, []);
 
   const handleViewDetails = (vendor) => {
-    setSelectedVendor(vendor);
-    setIsDetailsModalOpen(true);
+    // Navigate to the details page and pass vendor (or id) in state
+    // The details page will fetch full vendor data from the vendors collection
+    navigate('/vendor/request-details', { state: { vendor, vendorId: vendor.id || vendor._id } });
   };
 
   const handleApproveVendor = async (vendor) => {
@@ -518,9 +522,14 @@ const VendorRequest = () => {
       <div className="table-card">
         <div className="table-header">
           <h2>{TABS.find((tab) => tab.key === activeTab)?.label}</h2>
-          <button type="button" className="refresh-btn" onClick={() => fetchVendors(activeTab)} disabled={activeLoading}>
-            Refresh
-          </button>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <button type="button" className="create-btn" onClick={() => navigate('/vendor/create')}>
+              + Create Vendor
+            </button>
+            <button type="button" className="refresh-btn" onClick={() => fetchVendors(activeTab)} disabled={activeLoading}>
+              Refresh
+            </button>
+          </div>
         </div>
 
         {activeLoading ? (
